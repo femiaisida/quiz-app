@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/x-icon" href="favicon.png" />
+</head>
+<body>
+  <div class="container">
+        <h1 id="app-title">Femi's Quiz App</h1>
+        
+        <div id="main-menu">
+            <button onclick="showQuizSelection()">Take Quiz</button>
+            <button onclick="showQuizBuilder()">Create Quiz</button>
+            <button onclick="showQuizManagement()">Manage Quizzes</button>
+            <button onclick="showHistory()">View History</button>
+        </div>
+
+        <div id="quiz-selection" class="hide">
+            <h2>Select a Quiz</h2>
+            
+            <div class="category-filter">
+                <label for="category-filter">Filter by Category:</label>
+                <select id="category-filter" onchange="filterQuizzesByCategory()">
+                    <option value="all">All Categories</option>
+                    <option value="Sports">Sports</option>
+                    <option value="History">History</option>
+                    <option value="Science">Science</option>
+                    <option value="Geography">Geography</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="General">General Knowledge</option>
+                </select>
+            </div>
+
+            <div id="available-quizzes" class="quiz-grid"></div>
+            
+            <div class="nav-buttons">
+                <button onclick="showMainMenu()">Back to Menu</button>
+            </div>
+        </div>
+
+        <div id="quiz-builder" class="hide">
+            <h2>Create New Quiz</h2>
+            
+            <div class="form-group">
+                <label for="quiz-title">Quiz Title:</label>
+                <input type="text" id="quiz-title" placeholder="Enter quiz title...">
+            </div>
+            
+            <div class="form-group">
+                <label for="quiz-category">Category:</label>
+                <select id="quiz-category">
+                    <option value="Sports">Sports</option>
+                    <option value="History">History</option>
+                    <option value="Science">Science</option>
+                    <option value="Geography">Geography</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="General">General Knowledge</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="question-text">Question:</label>
+                <textarea id="question-text" placeholder="Enter your question..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Answer Options:</label>
+                <div id="answers-container"></div>
+                <button type="button" onclick="addAnswerOption()">+ Add Answer</button>
+            </div>
+
+            <div class="nav-buttons">
+                <button onclick="addQuestion()">Add Question</button>
+                <button onclick="saveQuiz()">Save Quiz</button>
+                <button onclick="clearBuilderForm()">Clear Form</button>
+                <button onclick="showMainMenu()">Back to Menu</button>
+            </div>
+
+            <div class="questions-list">
+                <h3>Questions in Current Quiz: <span id="question-count">0</span></h3>
+                <div id="questions-display"></div>
+            </div>
+        </div>
+
+        <div id="quiz-management" class="hide">
+            <h2>Manage Your Quizzes</h2>
+            
+            <div id="quiz-management-list" class="quiz-grid"></div>
+            
+            <div class="nav-buttons">
+                <button onclick="showMainMenu()">Back to Menu</button>
+            </div>
+        </div>
+
+        <div id="quiz-screen" class="hide">
+            <div id="timer"></div>
+            <div id="question-counter"></div>
+            <div id="question"></div>
+            <div id="answers"></div>
+            <button id="next-btn" onclick="handleNextQuestion()">Start Quiz</button>
+            
+            <div class="nav-buttons">
+                <button onclick="showQuizSelection()">Quit Quiz</button>
+            </div>
+        </div>
+
+        <div id="review-screen" class="hide">
+            <h2>Quiz Review</h2>
+            <div id="review-content"></div>
+            <div class="nav-buttons">
+                <button onclick="showQuizSelection()">Take Another Quiz</button>
+                <button onclick="showHistory()">View History</button>
+                <button onclick="showMainMenu()">Back to Menu</button>
+            </div>
+        </div>
+
+        <div id="history-screen" class="hide">
+            <h2>Quiz History & Analytics</h2>
+            <div id="history-content"></div>
+            <div class="nav-buttons">
+                <button onclick="showAnalytics()">View Analytics</button>
+                <button onclick="showMainMenu()">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    </body>
+</html>
